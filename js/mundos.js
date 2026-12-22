@@ -4,33 +4,33 @@ const _h=(b,F,id,t,v,o={})=>({...NIVELES[b],F,id,t,v,tipo:'h',...o}), _c=(k,o={}
 const LUGARES=[[180,265],[985,560],[262,150],[405,395],[560,560],[712,470],[1030,235]]; // en el mapa de 1280 x 720
 const MUNDOS=[
 { t:'Egipto',nuevo:1,fondo:'egipto',cielo:'egipto',suelo:'barro',pie:'#6b3d22',pj:'moises_joven',deco:['columna','palmera','obelisco','casa','ladrillos'],l:[
- _h(1,0,'cargas','Las cargas de sus hermanos','Éx 2:11',{nuevo:1,cara:'ladrillos',g:[0],mon(m){Fila(m,1330,B-20,3);Fila(m,2030,B-190,3);Fila(m,2280,B-300,1);Fila(m,2500,B-190,3);Fila(m,3140,B-90,2);Fila(m,3500,B-20,5);}}),
+ _r('canasto'), _h(1,0,'cargas','Las cargas de sus hermanos','Éx 2:11',{nuevo:1,cara:'ladrillos',g:[0],mon(m){Fila(m,1330,B-20,3);Fila(m,2030,B-190,3);Fila(m,2280,B-300,1);Fila(m,2500,B-190,3);Fila(m,3140,B-90,2);Fila(m,3500,B-20,5);}}),
  _c('piton',{nuevo:1}), _h(1,1,'huida','¡Huye al desierto!','Éx 2:15',{nuevo:1,x0:4120,mus:'peligro',g:[1],cara:'guardia'}), {..._j('capitan'),nuevo:1} ]},
 { t:'Madián',fondo:'madian',cielo:'madian',suelo:'arena',pie:'#5b2f33',pj:'moises',deco:['acacia','tienda2','cactusino','palmera','roca1'],l:[
  _c('dunas'), _h(2,0,'pozo','El pozo de Madián','Éx 2:17',{cara:'pozo',mon(m){Fila(m,580,B-170,3);Fila(m,960,B-20,3);}}), _j('alacran'),
- _h(2,1,'zarza','La zarza que no se consumía','Éx 3:2',{x0:2140,pj:'moises',arma:'cayado',g:[2,3],cara:'zarza',mon(m){Fila(m,2430,B-110,4);Fila(m,3165,B-225,3);Fila(m,4650,B-20,5);Fila(m,5040,B-110,4);Fila(m,5780,B-290,4);}}) ]},
+ _h(2,1,'zarza','La zarza que no se consumía','Éx 3:2',{x0:2140,pj:'moises',arma:'cayado',g:[2,3],cara:'zarza',mon(m){Fila(m,2430,B-110,4);Fila(m,3165,B-225,3);Fila(m,4650,B-20,5);Fila(m,5040,B-110,4);Fila(m,5780,B-290,4);}}), _r('regreso') ]},
 { t:'Las diez plagas',fondo:'egipto',cielo:'plagas',suelo:'barro',pie:'#5b2f1f',pj:'moises_viejo',deco:['estatua','columna','obelisco','papiro','trono'],l:[
- PLAGAS[0], _c('canales'), ...PLAGAS.slice(1),
+ _r('ladrillos'), PLAGAS[0], _c('canales'), ...PLAGAS.slice(1),
  _h(3,2,'pascua','La noche de la Pascua','Éx 12:13',{x0:7880,cielo:'horeb',mus:'noche',cara:'hisopo',mon(m){Fila(m,8240,B-242,4);Fila(m,8570,B-242,4);}}) ]},
 { t:'El mar Rojo',fondo:'mar',cielo:'mar',suelo:'roca',pie:'#0d1522',pj:'moises_viejo',deco:['tienda','roca2','estandarte','tienda2','roca1'],l:[
  _h(4,0,'salida','La salida','Éx 13:19',{g:[6,7],cara:'ataud',mon(m){Fila(m,840,B-170,3);Fila(m,1560,B-130,4);Fila(m,2540,B-150,5);}}), _c('etam'), _j('carros'),
- _h(4,1,'mar','En seco, por en medio del mar','Éx 14:22',{x0:3640,mus:'peligro',cara:'vara',mon(m){for(let i=0;i<7;i++)Arco(m,4330+i*470,B-150,5,170,60);}}) ]},
+ _h(4,1,'mar','En seco, por en medio del mar','Éx 14:22',{x0:3640,mus:'peligro',cara:'vara',mon(m){for(let i=0;i<7;i++)Arco(m,4330+i*470,B-150,5,170,60);}}), _r('cantico') ]},
 { t:'El desierto',fondo:'desierto',cielo:'desierto',suelo:'desierto',pie:'#7d4d2a',pj:'moises_viejo',deco:['cactusino','roca1','palmera','roca2','tienda'],l:[
- _c('shur'), _h(5,0,'mana','Pan del cielo y agua de la peña','Éx 16:15',{g:[8,9],cara:'mana',mon(m){Fila(m,740,B-110,5);Fila(m,785,B-290,2);Fila(m,1640,B-20,5);Fila(m,4960,B-440,4);}}), _j('caudillo'),
- _h(5,1,'amalec','Las manos en alto','Éx 17:11',{x0:5500,cielo:'madian',mus:'peligro',cara:'josue',mon(m){Fila(m,6320,B-110,3);Fila(m,6500,B-200,3);}}) ]},
+ _c('shur'), _r('elim'), _h(5,0,'mana','Pan del cielo y agua de la peña','Éx 16:15',{g:[8,9],cara:'mana',mon(m){Fila(m,740,B-110,5);Fila(m,785,B-290,2);Fila(m,1640,B-20,5);Fila(m,4960,B-440,4);}}), _j('caudillo'),
+ _h(5,1,'amalec','Las manos en alto','Éx 17:11',{x0:5500,cielo:'madian',mus:'peligro',cara:'josue',mon(m){Fila(m,6320,B-110,3);Fila(m,6500,B-200,3);}}), _r('jetro') ]},
 { t:'El monte Sinaí',fondo:'sinai',cielo:'sinai',suelo:'roca',pie:'#22132a',pj:'moises_viejo',deco:['roca1','tienda2','estandarte','roca2','tienda'],l:[
  _h(6,0,'subida','Sube a mí al monte','Éx 19:20',{g:[10],cara:'tablas',mon(m){Fila(m,940,B-120,5);Fila(m,1340,B-1080,3);Fila(m,1880,B-1580,2);}}), _c('humo'),
  _h(6,1,'becerro','El becerro de oro','Éx 32:20',{x0:2900,cara:'becerro',jefe:1,mon(m){Fila(m,3150,B-20,7);}}),
- _h(6,2,'ofrendas','Tablas nuevas y ofrendas','Éx 35:5',{x0:4300,g:[11],cara:'arca',mus:'monte',mon(m){Fila(m,4760,B-20,4);Fila(m,5100,B-170,2);Fila(m,5600,B-20,5);Fila(m,3050,B-20,4);}}) ]},
+ _r('hendidura'), _h(6,2,'ofrendas','Tablas nuevas y ofrendas','Éx 35:5',{x0:4300,g:[11],cara:'arca',mus:'monte',mon(m){Fila(m,4760,B-20,4);Fila(m,5100,B-170,2);Fila(m,5600,B-20,5);Fila(m,3050,B-20,4);}}), _r('tabernaculo') ]},
 { t:'La tierra prometida',fondo:'canaan',cielo:'canaan',suelo:'valle',pie:'#3c5a2c',pj:'moises_viejo',deco:['acacia','racimo','palmera','roca1','acacia'],l:[
- _c('edom'), _h(7,0,'serpientes','La serpiente de metal','Nm 21:9',{cara:'serpiente_bronce',mon(m){Fila(m,1330,B-110,4);Fila(m,2060,B-20,5);}}), _j('og'),
+ _r('escol'), _c('edom'), _h(7,0,'serpientes','La serpiente de metal','Nm 21:9',{cara:'serpiente_bronce',mon(m){Fila(m,1330,B-110,4);Fila(m,2060,B-20,5);}}), _j('og'),
  _h(7,1,'nebo','La tierra que verás de lejos','Dt 34:4',{x0:2200,cara:'moises_viejo',mon(m){Fila(m,2940,B-130,4);Fila(m,3240,B-250,4);Fila(m,3660,B-350,4);Fila(m,4080,B-470,4);Fila(m,4340,B-590,4);}}),
  _h(7,0,'espias','El cordón de grana','Jos 2:18',{...JOSUE.espias,F:undefined,cara:'rahab'}), _h(7,2,'jordan','Doce piedras en el Jordán','Jos 4:3',{...JOSUE.jordan,cara:'josue'}) ]}
 ];
 const ETAPAS=[{...NIVELES.NOCHE,w:-1,n:0}]; MUNDOS.forEach((M,w)=>{M.nuevo=1;M.ini=ETAPAS.length;M.l.forEach((e,k)=>{e.w=w;e.n=k+1;e.nuevo=1;if(w>1)e.fuego=1;e.i=ETAPAS.length;ETAPAS.push(e);});});
 // pasa el avance de la primera versión (por capítulos) a los mundos
 for(const k of ['est','ok','gemas','vasijas','hechos'])S[k]=k==='est'?{...(S.est||{})}:[...(S[k]||[])];
-if(S.av>8&&!S.plg)S.av=S.av>13?S.av+6:9; S.plg=1; if(S.av===36&&!S.jer)S.av=37; S.jer=1; // el mundo de las plagas pasó de 5 a 11 niveles
+if(S.av>8&&!S.plg)S.av=S.av>13?S.av+6:9; S.plg=1; if(S.av===36&&!S.jer)S.av=37; S.jer=1; if(S.av>0&&!S.rel){ const N=RELATOS,v=ETAPAS.filter(e=>!N[e.id])[Math.min(S.av,37)]; S.av=v?v.i:S.av; } S.rel=1; // el mundo de las plagas pasó de 5 a 11 niveles
 if(S.av===undefined){ S.av=S.hechos.includes(7)?ETAPAS.length-1:S.cap?MUNDOS[Math.min(7,S.cap)-1].ini:0; S.hechos.forEach(c=>c&&MUNDOS[c-1].l.forEach(e=>{if(e.tipo==='h'&&!S.ok.includes(e.id))S.ok.push(e.id);})); }
 
 const ZM=.72; // el mapa se ve de más lejos que los niveles
