@@ -16,7 +16,7 @@ function Vasijas(m,x,y,que='m'){ const s=m.BL(x-29,y-58,58,58); s.d=()=>{}; cons
 function Nubecita(m,x,y){ return m.E({x,y,w:50,h:50,paso(){ if(choca(this,m.j)){ m.quita(this); m.j.nube=8; Son.s('senal'); J.toast('Cubierto por la nube','Ocho segundos sin recibir daño. Éx 14:20','punto'); } }, dib(t){ fx('nube',x,y+6+sen(t*3)*5,t,{w:62,h:80,modo:0}); fx('senal',x,y-26,t,{ay:.5,e:.4,a:.6}); } }); }
 /* ---------- plataformas ---------- */
 const Ida=(m,x,y,w,dx,dy,v=1,f=0,o={})=>m.O(x,y,w,{...o,mov:(s,t)=>{ const u=(1-cos(t*v+f))/2; s.x=s.x0+dx*u; s.y=s.y0+dy*u; }});
-function Cae(m,x,y,w=120){ const s=m.O(x,y,w,{mov:(s,t,dt)=>{ if(s.ca){ s.ca+=dt; if(s.ca>.55)s.y+=(s.vc=(s.vc||0)+1500*dt)*dt; if(s.ca>3.4){s.ca=0;s.vc=0;s.y=y;s.x=x;m.polvo(x+w/2,y,.5);} else if(s.ca<.55)s.x=x+sen(s.ca*70)*2.5; } else if(m.j.sue===s){s.ca=.001;Son.s('piedra');} }}); return s; }
+function Cae(m,x,y,w=m.caeW||120){ const s=m.O(x,y,w,{mov:(s,t,dt)=>{ if(s.ca){ s.ca+=dt; if(s.ca>.55)s.y+=(s.vc=(s.vc||0)+1500*dt)*dt; if(s.ca>3.4){s.ca=0;s.vc=0;s.y=y;s.x=x;m.polvo(x+w/2,y,.5);} else if(s.ca<.55)s.x=x+sen(s.ca*70)*2.5; } else if(m.j.sue===s){s.ca=.001;Son.s('piedra');} }}); return s; }
 /* ---------- trampas ---------- */
 function Espinas(m,x,y,w=100){ const n=Math.max(1,Math.round(w/96)); return m.E({x:x+w/2,y,w:w-26,h:34,vis:w,paso(){ if(choca(this,{x:m.j.x,y:m.j.y,w:24,h:90}))m.j.dano(1,sg(m.j.x-this.x)||1); }, dib(){ for(let i=0;i<n;i++)pon('espinas',x+(i+.5)*w/n,y+6,{f:i%2}); } }); }
 function Rodadora(m,x,y,d=1,cada=3.2,v=260,des=0){ return m.E({x,y,w:10,h:10,r:cada-des,vis:1,paso(dt){ if(Math.abs(m.j.x-x)>1500)return; if((this.r+=dt)<cada)return; this.r=0; m.E({x,y:y-10,w:62,h:62,vx:d*v,vy:0,reb:1,rot:0,enemigo:1,ro:1,

@@ -254,9 +254,6 @@ window.VERSOS={
 "Jos 21:45": "No faltó palabra de todas la buenas que habló Jehová á la casa de Israel; todo se cumplió.",
 "Jos 24:1": "Y JUNTANDO Josué todas las tribus de Israel en Sichêm, llamó á los ancianos de Israel, y á sus príncipes, á sus jueces, y á sus oficiales; y presentáronse delante de Dios.",
 "Jos 24:13": "Y os dí la tierra por la cual nada trabajasteis, y las ciudades que no edificasteis, en las cuales moráis; y de las viñas y olivares que no plantasteis, coméis.",
-"Jos 24:14": "Ahora pues, temed á Jehová, y servidle con integridad y en verdad; y quitad de en medio los dioses á los cuales sirvieron vuestros padres de esotra parte del río, y en Egipto; y servid á Jehová.",
-"Sal 115:5": "Tienen boca, mas no hablarán; tienen ojos, mas no verán;",
-"Sal 115:7": "Manos tienen, mas no palparán; tienen pies, mas no andarán; no hablarán con su garganta.",
 "Jos 24:15": "Y si mal os parece servir á Jehová, escogeos hoy á quién sirváis; si á los dioses á quienes sirvieron vuestros padres, cuando estuvieron de esotra parte del río, ó á los dioses de los Amorrheos en cuya tierra habitáis: que yo y mi casa serviremos á Jehová.",
 "Jos 24:23": "Quitad, pues, ahora los dioses ajenos que están entre vosotros, é inclinad vuestro corazón á Jehová Dios de Israel.",
 "Jos 24:24": "Y el pueblo respondió á Josué: A Jehová nuestro Dios serviremos, y á su voz obedeceremos.",
@@ -329,6 +326,9 @@ window.VERSOS={
 "Éx 1:19": "Y las parteras respondieron á Faraón: Porque las mujeres Hebreas no son como las Egipcias: porque son robustas, y paren antes que la partera venga á ellas.",
 "Éx 1:20": "Y Dios hizo bien á las parteras: y el pueblo se multiplicó, y se corroboraron en gran manera.",
 "Éx 1:21": "Y por haber las parteras temido á Dios, él les hizo casas.",
+"Jos 24:14": "Ahora pues, temed á Jehová, y servidle con integridad y en verdad; y quitad de en medio los dioses á los cuales sirvieron vuestros padres de esotra parte del río, y en Egipto; y servid á Jehová.",
+"Sal 115:5": "Tienen boca, mas no hablarán; tienen ojos, mas no verán;",
+"Sal 115:7": "Manos tienen, mas no palparán; tienen pies, mas no andarán; no hablarán con su garganta.",
 "1 S 16:11": "Entonces dijo Samuel á Isaí: ¿Hanse acabado los mozos? Y él respondió: Aun queda el menor, que apacienta las ovejas. Y dijo Samuel á Isaí: Envía por él, porque no nos asentaremos á la mesa hasta que él venga aquí.",
 "1 S 16:12": "Envió pues por él, é introdújolo; el cual era rubio, de hermoso parecer y de bello aspecto. Entonces Jehová dijo: Levántate y úngelo, que éste es.",
 "1 S 16:13": "Y Samuel tomó el cuerno del aceite, y ungiólo de entre sus hermanos: y desde aquel día en adelante el espíritu de Jehová tomó á David. Levantóse luego Samuel, y volvióse á Rama.",
@@ -410,5 +410,6 @@ window.VERSOS={
 "Jue 16:12": "Y Dalila tomó cuerdas nuevas, y atóle con ellas, y díjole: ¡Samsón, los Filisteos sobre ti! Y los espías estaban en una cámara. Mas él las rompió de sus brazos como un hilo.",
 "Jue 16:17": "Descubrióle pues todo su corazón, y díjole: Nunca á mi cabeza llegó navaja; porque soy Nazareo de Dios desde el vientre de mi madre. Si fuere rapado, mi fuerza se apartará de mí, y seré debilitado, y como todos los hombres.",
 "Jue 16:19": "Y ella hizo que él se durmiese sobre sus rodillas; y llamado un hombre, rapóle siete guedejas de su cabeza, y comenzó á afligirlo, pues su fuerza se apartó de él.",
-"Jue 16:20": "Y díjole: ¡Samsón, los Filisteos sobre ti! Y luego que despertó él de su sueño, se dijo: Esta vez saldré como las otras, y me escaparé: no sabiendo que Jehová ya se había de él apartado."
+"Jue 16:20": "Y díjole: ¡Samsón, los Filisteos sobre ti! Y luego que despertó él de su sueño, se dijo: Esta vez saldré como las otras, y me escaparé: no sabiendo que Jehová ya se había de él apartado.",
+"Jue 6:32": "Y aquel día llamó él á Gedeón Jerobaal; porque dijo: Pleitee Baal contra el que derribó su altar."
 };
