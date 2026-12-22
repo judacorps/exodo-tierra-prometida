@@ -61,6 +61,6 @@ const _jefe=Jefe; Jefe=function(m,o){ const e=_jefe(m,o); if(!m.n.nuevo)return e
    e.cuadro={ alacran(t){ return this.abierto?4:this.cr>.5?3:this.cr<-.32?2:this.anda?1:0; }, coco(t){ if(this.modo==='agua')return this.al>4?2:-1*(this.bur?0:1); return this.abierto?3:(t*7|0)%2; }, caudillo(t){ return this.abierto?4:this.tira?3:this.v>30?1+((t*7|0)%2):0; }, og(t){ return this.abierto?4:this.gol>.6?3:this.gol>0?2:0; } }[id]; }
   return e; };
 const _emp=empieza; empieza=function(m,e,dl,mus='peligro'){ if(!m.n.nuevo)return _emp(m,e,dl,mus); return function*(ia){ m.zoomM=1.08; yield .5; yield D(...dl); m.blq=1; Son.s('pumm');Son.s('trueno'); m.sac=1; m.presenta={g:0,t:e.nom,s:m.n.v}; yield 2.1; m.presenta=null; m.blq=0; J.musica('batalla'); e.activo=1; barraJefe(m,e.nom,e); yield .4; while(!e.vencido)yield* ia(); }; };
-const _cg=carroGuerra; carroGuerra=function(x,y,t,f,pj){ if(!(window.POSES||{}).g_carro)return _cg(x,y,t,f,pj); pose('g_carro',(t*9|0)%2+(pj==='capitan'?2:0),x,y+3-Math.abs(sen(t*15))*4,{f,r:sen(t*15)*.015}); };
+const _cg=carroGuerra; carroGuerra=function(x,y,t,f,pj){ if(!(window.POSES||{}).g_carro)return _cg(x,y,t,f,pj); pose('g_carro',(t*9|0)%2,x,y+3-Math.abs(sen(t*15))*4,{f,e:pj==='capitan'?1.18:1,r:sen(t*15)*.015}); };
 TEMAS.etam={...TEMAS.desierto_t,r:'#ffb45a',s:['#a8603a','#5e2f3c','#ffcf6a','#e2602a'],p:['#ffb45a','#ff6a3a'],t:['#5a2038',.6],b:'60,22,44'};TEMAS.etam_t={...TEMAS.mar_t,p:['#58d8ff','#8b6dff']};
 
