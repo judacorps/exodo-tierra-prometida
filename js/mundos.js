@@ -1,7 +1,7 @@
-// Los siete mundos: orden de los niveles, avance guardado y el camino que Moisés recorre entre ellos
+// Los nueve mundos: orden de los niveles, avance guardado y el camino que Moisés recorre entre ellos
 'use strict';
 const _h=(b,F,id,t,v,o={})=>({...NIVELES[b],F,id,t,v,tipo:'h',...o}), _c=(k,o={})=>({...CURSOS[k],id:k,tipo:'c',...o}), _j=(k)=>({...JEFES[k],id:'j_'+k,tipo:'j'});
-const LUGARES=[[180,265],[985,560],[262,150],[405,395],[560,560],[712,470],[1030,235],[925,95]]; // en el mapa de 1280 x 720
+const LUGARES=[[180,265],[985,560],[262,150],[405,395],[560,560],[712,470],[1030,235],[925,95],[745,165]]; // en el mapa de 1280 x 720
 const MUNDOS=[
 { t:'Egipto',nuevo:1,fondo:'egipto',cielo:'egipto',suelo:'barro',pie:'#6b3d22',pj:'moises_joven',deco:['columna','palmera','obelisco','casa','ladrillos'],l:[
  _r2('parteras'), _r('canasto'), _h(1,0,'cargas','Las cargas de sus hermanos','Éx 2:11',{nuevo:1,cara:'ladrillos',g:[0],mon(m){Fila(m,1330,B-20,3);Fila(m,2030,B-190,3);Fila(m,2280,B-300,1);Fila(m,2500,B-190,3);Fila(m,3140,B-90,2);Fila(m,3500,B-20,5);}}),
@@ -27,13 +27,16 @@ const MUNDOS=[
  _h(7,1,'nebo','La tierra que verás de lejos','Dt 34:4',{x0:2200,cara:'moises_viejo',mon(m){Fila(m,2940,B-130,4);Fila(m,3240,B-250,4);Fila(m,3660,B-350,4);Fila(m,4080,B-470,4);Fila(m,4340,B-590,4);}}),
  _h(7,0,'espias','El cordón de grana','Jos 2:18',{...JOSUE.espias,F:undefined,cara:'rahab'}), _h(7,2,'jordan','Doce piedras en el Jordán','Jos 4:3',{...JOSUE.jordan,cara:'josue'}) ]},
 { t:'Josué y la tierra',fondo:'canaan',cielo:'canaan',suelo:'pasto',pie:'#3c5a2c',pj:'josue',deco:['casa','acacia','casa2','estandarte','palmera'],l:[
- _r2('jerico'), _r2('gabaon'), _r2('caleb'), _r2('refugio'), _r2('siquem') ]}
+ _r2('jerico'), _r2('gabaon'), _r2('caleb'), _r2('refugio'), _r2('siquem') ]},
+{ t:'Jueces y David',fondo:'canaan',cielo:'canaan',suelo:'pasto',pie:'#3c5a2c',pj:'gedeon',deco:['acacia','tienda','roca1','casa','estandarte'],l:[
+ _r9('aod'), _r9('cison'), _r9('baal'), _r9('trescientos'), _r9('timna'), _r9('quijada'), _r9('gaza'), _r9('dagon'), _r9('pastor'), _r9('goliat') ]}
 ];
 const ETAPAS=[{...NIVELES.NOCHE,w:-1,n:0}]; MUNDOS.forEach((M,w)=>{M.nuevo=1;M.ini=ETAPAS.length;M.l.forEach((e,k)=>{e.w=w;e.n=k+1;e.nuevo=1;if(w>1)e.fuego=1;e.i=ETAPAS.length;ETAPAS.push(e);});});
 // pasa el avance de la primera versión (por capítulos) a los mundos
 for(const k of ['est','ok','gemas','vasijas','hechos'])S[k]=k==='est'?{...(S.est||{})}:[...(S[k]||[])];
-if(S.av>8&&!S.plg)S.av=S.av>13?S.av+6:9; S.plg=1; if(S.av===36&&!S.jer)S.av=37; S.jer=1; if(S.av>0&&!S.rel2){ const v=ETAPAS.filter(e=>!RELATOS2[e.id]&&(S.rel||!RELATOS[e.id])),q=v[Math.min(S.av,v.length-1)]; S.av=q.id==='jordan'&&S.ok.includes('jordan')?q.i+1:q.i; } S.rel=S.rel2=1; // el mundo de las plagas pasó de 5 a 11 niveles
-if(S.av===undefined){ S.av=S.hechos.includes(7)?ETAPAS.length-1:S.cap?MUNDOS[Math.min(7,S.cap)-1].ini:0; S.hechos.forEach(c=>c&&MUNDOS[c-1].l.forEach(e=>{if(e.tipo==='h'&&!S.ok.includes(e.id))S.ok.push(e.id);})); }
+if(S.av>8&&!S.plg)S.av=S.av>13?S.av+6:9; S.plg=1; if(S.av===36&&!S.jer)S.av=37; S.jer=1; if(S.av>0&&!S.rel2){ const v=ETAPAS.filter(e=>!RELATOS9[e.id]&&!RELATOS2[e.id]&&(S.rel||!RELATOS[e.id])),q=v[Math.min(S.av,v.length-1)]; S.av=q.id==='jordan'&&S.ok.includes('jordan')?q.i+1:q.i; } S.rel=S.rel2=1; // el mundo de las plagas pasó de 5 a 11 niveles
+if(S.av===undefined){ S.av=S.hechos.includes(7)?MUNDOS[8].ini-1:S.cap?MUNDOS[Math.min(7,S.cap)-1].ini:0; S.hechos.forEach(c=>c&&MUNDOS[c-1].l.forEach(e=>{if(e.tipo==='h'&&!S.ok.includes(e.id))S.ok.push(e.id);})); }
+if(!S.jue&&S.ok.includes('siquem'))S.av=Math.max(S.av,MUNDOS[8].ini); S.jue=1; // quien ya había terminado sigue en el mundo 9
 
 const ZM=.72; // el mapa se ve de más lejos que los niveles
 class MapaMundo{
