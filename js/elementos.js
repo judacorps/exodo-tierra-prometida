@@ -40,7 +40,7 @@ function CocoSalta(m,x,y=B+30,f=0,per=3.1){ return m.E({x,y,w:80,h:150,fz:f,pz:p
 function Odre(m,x,y){ return Obj(m,'odre',x,y,()=>{ m.sed=Math.min(1,m.sed+.55); m.j.cura(1); Son.s('plas'); },{e:.8}); }
 /* ---------- meta ---------- */
 function Meta(m,x,y=B){ return m.E({x,y,w:60,h:320,paso(){ if(this.ya||!choca(this,m.j))return; this.ya=1; const j=m.j; m.blq=1; Son.s('mision'); Son.s('bocina'); m.ef('senal',x,y-190,{ay:.5,e:2}); const al=lim((y-j.y)/190,0,1),pr=5+Math.round(al*4)*5; J.moneda(pr); J.aviso('¡Meta!',al>.7?'Hasta lo alto':'Nivel superado','+'+pr+' siclos'); m.guion(function*(){ yield ()=>j.sue; j.pose='alza'; yield 1.7; J.finNivel(); }); },
-  dib(t){ if(m.n.nuevo){ pon('p_obelisco',x,y+4,{e:.4}); Rayos(x,y-350,70+(this.ya?70:0),t,'#ffe28a'); } else pon('meta',x+(IMG.meta?IMG.meta.width/4*.62:0),y+5,{e:1,r:sen(t*1.6)*.012}); if(this.ya)fx('senal',x,y-190,t,{ay:.5,e:1,a:.5}); } }); }
+  dib(t){ if(m.n.nuevo){ const eg=m.fondo==='egipto'; pon(eg||!IMG.p_estandarte?'p_obelisco':'p_estandarte',x,y+4,{e:eg?.4:1}); Rayos(x,y-(eg?350:310),70+(this.ya?70:0),t,'#ffe28a'); } else pon('meta',x+(IMG.meta?IMG.meta.width/4*.62:0),y+5,{e:1,r:sen(t*1.6)*.012}); if(this.ya)fx('senal',x,y-190,t,{ay:.5,e:1,a:.5}); } }); }
 // barra de vida de los jefes
 function barraJefe(m,n,e){ m.jefe=e; m.cont=()=>[n,Math.max(0,e.hp)/e.max,'#c8412c']; }
 function venceJefe(m,e,ms){ e.vencido=1; m.cont=null; m.sac=1; m.flash=.8; Son.s('trueno'); m.ents.forEach(q=>{ if(q!==e&&(q.enemigo||q.vx&&!q.pj))m.quita(q); }); m.guion(function*(){ m.blq=1; yield 1.4; m.j.pose='alza'; Son.s('mision'); m.ef('senal',m.j.x,m.j.y-160,{ay:.5,e:2.2}); yield 1.3; m.j.pose=null; J.moneda(20); J.finNivel(ms); }); }
