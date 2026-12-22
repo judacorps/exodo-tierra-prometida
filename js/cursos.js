@@ -21,7 +21,7 @@ dunas:{ t:'Peregrino en tierra ajena',v:'Éx 2:22',fondo:'madian',cielo:'desiert
   Fila(m,380,B-20,5); Bicho(m,'escorpion',760,620,1020); m.O(1180,B-60,100);Arco(m,1120,B-130,6,320,60); Buitre(m,1700,B-300,1500,2050); Fogata(m,1560); Vasijas(m,1900,B-150);Vasijas(m,1958,B-150,'c'); m.O(1720,B-160,130);m.O(1880,B-300,120);Estrella(m,0,1940,B-315);
   Cae(m,2440,B-140);Cae(m,2640,B-110);Arco(m,2440,B-200,6,320,70); Bicho(m,'serpiente',3150,2920,3440,{y:B-40}); Fogata(m,2920,B-40);
   Ida(m,3580,B-70,110,180,0,1);Fila(m,3640,B-130,5); m.O(3700,B-215,110);Estrella(m,1,3755,B-230); Encuentro(m,3965,4685,[['escorpion','escorpion'],['escorpion','serpiente','escorpion']],{en:4190,t:'¡La arena se mueve!'}); Vasijas(m,4180,B-150,'n');
-  Espinas(m,4780,B-140,96); Fogata(m,5080,B-270); Soplo(m,5420,B-20,{h:380,per:2.6,on:1.7}); m.BL(5370,B-20,100,60,'roca'); m.O(5520,B-330,130);Fila(m,5540,B-350,3); Ida(m,5740,B-300,120,160,80,1.1);m.O(5830,B-460,110);m.O(5660,B-430,90);Estrella(m,2,5885,B-475);
+  Espinas(m,4780,B-140,96); Fogata(m,5080,B-270); Soplo(m,5420,B-20,{h:380,per:2.6,on:1.7}); m.BL(5370,B-20,100,60,'roca'); m.O(5520,B-330,130);Fila(m,5540,B-350,3); Ida(m,5740,B-300,120,160,80,1.1);m.O(5830,B-460,110);m.O(5660,B-430,90);Estrella(m,2,5885,B-475); m.O(5965,B-150,110);
   Fogata(m,6180); Encuentro(m,6290,7130,[['pastor','pastor'],['pastor','serpiente','pastor']],{en:6480,t:'¡Salteadores!'}); Fila(m,6400,B-20,8); Meta(m,7300); } },
 /* 3-2 ─ canales del Nilo */
 canales:{ t:'Los canales del Nilo',v:'Éx 7:19',fondo:'egipto',cielo:'plagas',suelo:'barro',ancho:7800,pj:'moises_viejo',arma:'vara',vara:1,mus:'peligro',pie:'#5b2f1f',techo:-700,
