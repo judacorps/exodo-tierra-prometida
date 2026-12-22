@@ -25,7 +25,7 @@ function fx(n,x,y,t,o={}){ const i=IMG['fx_'+n],q=FX[n]; if(!i)return; const k=o
 const _pat={}; function patron(n){ return _pat[n]||(IMG[n]&&(_pat[n]=cx.createPattern(IMG[n],'repeat'))); }
 
 /* guardado */
-const G0={cap:0,gemas:[],vasijas:[],hechos:[],sinSon:0,vio:0}; let S=G0; try{S=Object.assign({},G0,JSON.parse(localStorage.getItem('exodo1')||'{}'));}catch(e){}
+const G0={cap:0,gemas:[],vasijas:[],hechos:[],est:{},ok:[],mon:0,sinSon:0,vio:0}; let S=G0; try{S=Object.assign({},G0,JSON.parse(localStorage.getItem('exodo1')||'{}'));}catch(e){}
 function guarda(){ try{localStorage.setItem('exodo1',JSON.stringify(S));}catch(e){} }
 
 /* sonido: todo sintetizado, sin archivos */
