@@ -25,12 +25,12 @@ const MUNDOS=[
 { t:'La tierra prometida',fondo:'canaan',cielo:'canaan',suelo:'valle',pie:'#3c5a2c',pj:'moises_viejo',deco:['acacia','racimo','palmera','roca1','acacia'],l:[
  _c('edom'), _h(7,0,'serpientes','La serpiente de metal','Nm 21:9',{cara:'serpiente_bronce',mon(m){Fila(m,1330,B-110,4);Fila(m,2060,B-20,5);}}), _j('og'),
  _h(7,1,'nebo','La tierra que verás de lejos','Dt 34:4',{x0:2200,cara:'moises_viejo',mon(m){Fila(m,2940,B-130,4);Fila(m,3240,B-250,4);Fila(m,3660,B-350,4);Fila(m,4080,B-470,4);Fila(m,4340,B-590,4);}}),
- _h(7,2,'jordan','Doce piedras en el Jordán','Jos 3:17',{x0:5860,pj:'josue',arma:'lanza',vara:0,cielo:'canaan',cara:'josue',mus:'final',mon(m){Fila(m,6350,B-20,7);Fila(m,7640,B+40,5);}}) ]}
+ _h(7,0,'espias','El cordón de grana','Jos 2:18',{...JOSUE.espias,F:undefined,cara:'rahab'}), _h(7,2,'jordan','Doce piedras en el Jordán','Jos 4:3',{...JOSUE.jordan,cara:'josue'}) ]}
 ];
 const ETAPAS=[{...NIVELES.NOCHE,w:-1,n:0}]; MUNDOS.forEach((M,w)=>{M.nuevo=1;M.ini=ETAPAS.length;M.l.forEach((e,k)=>{e.w=w;e.n=k+1;e.nuevo=1;if(w>1)e.fuego=1;e.i=ETAPAS.length;ETAPAS.push(e);});});
 // pasa el avance de la primera versión (por capítulos) a los mundos
 for(const k of ['est','ok','gemas','vasijas','hechos'])S[k]=k==='est'?{...(S.est||{})}:[...(S[k]||[])];
-if(S.av>8&&!S.plg)S.av=S.av>13?S.av+6:9; S.plg=1; // el mundo de las plagas pasó de 5 a 11 niveles
+if(S.av>8&&!S.plg)S.av=S.av>13?S.av+6:9; S.plg=1; if(S.av===36&&!S.jer)S.av=37; S.jer=1; // el mundo de las plagas pasó de 5 a 11 niveles
 if(S.av===undefined){ S.av=S.hechos.includes(7)?ETAPAS.length-1:S.cap?MUNDOS[Math.min(7,S.cap)-1].ini:0; S.hechos.forEach(c=>c&&MUNDOS[c-1].l.forEach(e=>{if(e.tipo==='h'&&!S.ok.includes(e.id))S.ok.push(e.id);})); }
 
 const ZM=.72; // el mapa se ve de más lejos que los niveles
