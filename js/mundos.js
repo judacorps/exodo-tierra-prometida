@@ -10,8 +10,7 @@ const MUNDOS=[
  _c('dunas'), _h(2,0,'pozo','El pozo de Madián','Éx 2:17',{cara:'pozo',mon(m){Fila(m,580,B-170,3);Fila(m,960,B-20,3);}}), _j('alacran'),
  _h(2,1,'zarza','La zarza que no se consumía','Éx 3:2',{x0:2140,pj:'moises',arma:'cayado',g:[2,3],cara:'zarza',mon(m){Fila(m,2430,B-110,4);Fila(m,3165,B-225,3);Fila(m,4650,B-20,5);Fila(m,5040,B-110,4);Fila(m,5780,B-290,4);}}) ]},
 { t:'Las diez plagas',fondo:'egipto',cielo:'plagas',suelo:'barro',pie:'#5b2f1f',pj:'moises_viejo',deco:['estatua','columna','obelisco','papiro','trono'],l:[
- _h(3,0,'magos','Deja ir a mi pueblo','Éx 5:1',{cara:'mago',g:[4],mon(m){Fila(m,300,B-20,5);Arco(m,2120,B-90,7,520,40);Fila(m,3010,B-320,3);}}), _c('canales'),
- _h(3,1,'plagas','Granizo, langostas y tinieblas','Éx 9:23',{x0:4560,cielo:'plagas',mus:'peligro',g:[5],cara:'langosta',mon(m){Fila(m,5760,B-170,2);Fila(m,5920,B-170,2);Fila(m,7220,B-80,4);}}), _j('coco'),
+ PLAGAS[0], _c('canales'), ...PLAGAS.slice(1),
  _h(3,2,'pascua','La noche de la Pascua','Éx 12:13',{x0:7880,cielo:'horeb',mus:'noche',cara:'hisopo',mon(m){Fila(m,8240,B-242,4);Fila(m,8570,B-242,4);}}) ]},
 { t:'El mar Rojo',fondo:'mar',cielo:'mar',suelo:'roca',pie:'#0d1522',pj:'moises_viejo',deco:['tienda','roca2','estandarte','tienda2','roca1'],l:[
  _h(4,0,'salida','La salida','Éx 13:19',{g:[6,7],cara:'ataud',mon(m){Fila(m,840,B-170,3);Fila(m,1560,B-130,4);Fila(m,2540,B-150,5);}}), _c('etam'), _j('carros'),
@@ -31,11 +30,12 @@ const MUNDOS=[
 const ETAPAS=[{...NIVELES.NOCHE,w:-1,n:0}]; MUNDOS.forEach((M,w)=>{M.nuevo=1;M.ini=ETAPAS.length;M.l.forEach((e,k)=>{e.w=w;e.n=k+1;e.nuevo=1;if(w>1)e.fuego=1;e.i=ETAPAS.length;ETAPAS.push(e);});});
 // pasa el avance de la primera versión (por capítulos) a los mundos
 for(const k of ['est','ok','gemas','vasijas','hechos'])S[k]=k==='est'?{...(S.est||{})}:[...(S[k]||[])];
+if(S.av>8&&!S.plg)S.av=S.av>13?S.av+6:9; S.plg=1; // el mundo de las plagas pasó de 5 a 11 niveles
 if(S.av===undefined){ S.av=S.hechos.includes(7)?ETAPAS.length-1:S.cap?MUNDOS[Math.min(7,S.cap)-1].ini:0; S.hechos.forEach(c=>c&&MUNDOS[c-1].l.forEach(e=>{if(e.tipo==='h'&&!S.ok.includes(e.id))S.ok.push(e.id);})); }
 
 const ZM=.72; // el mapa se ve de más lejos que los niveles
 class MapaMundo{
-  constructor(w,de){ const M=MUNDOS[w],W=V.w/ZM,n=M.l.length,H=[0,-64,-20,-96,-40],dx=W/(n+.35); this.w=w; this.M=M; this.ents=[]; this.guiones=[]; this.t=0; this.nx=M.l.map((_,i)=>dx*(i+.68)); this.ny=M.l.map((_,i)=>B-172+H[i%5]);
+  constructor(w,de){ const M=MUNDOS[w],W=V.w/ZM,n=M.l.length,H=[0,-64,-20,-96,-40],dx=W/(n+(n>6?.1:.35)); this.w=w; this.M=M; this.ents=[]; this.guiones=[]; this.t=0; this.nx=M.l.map((_,i)=>dx*(i+.68)); this.ny=M.l.map((_,i)=>B-172+H[i%5]);
     const nx=this.nx,ny=this.ny; this.m=new Mundo({nuevo:M.nuevo,sinPrimer:1,ancho:W,fondo:M.fondo,cielo:M.cielo,suelo:M.suelo,pie:M.pie,pj:M.pj,arma:M.pj==='moises_viejo'?'vara':null,techo:-3000,x0:nx[0],y0:ny[0],crea(m){ for(let i=0;i<n;i++)m.S(i?(nx[i-1]+nx[i])/2:-300,i<n-1?(nx[i]+nx[i+1])/2:W+300,ny[i]); M.deco.forEach((d,i)=>{ if(i<n)m.A(d,nx[i]+(i%2?-1:1)*dx*.33,ny[i],{e:d==='trono'?.9:1}); }); if(w===3)m.oscuro=m.oscuroM=0; }});
     this.j=this.m.j; this.j.sue={}; const c=this.m.cam; c.x=W/2; c.y=B+120-720/ZM/2; this.pos=lim(de??0,0,n-1); this.sel=this.pos; this.cola=[]; this.u=0; this.pone(); }
   pone(){ this.j.x=this.nx[this.pos];this.j.y=this.ny[this.pos];this.j.vx=0;this.j.sue={}; }

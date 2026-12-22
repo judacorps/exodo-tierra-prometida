@@ -25,7 +25,7 @@ dunas:{ t:'Peregrino en tierra ajena',v:'Éx 2:22',fondo:'madian',cielo:'desiert
   Fogata(m,6180); Encuentro(m,6290,7130,[['pastor','pastor'],['pastor','serpiente','pastor']],{en:6480,t:'¡Salteadores!'}); Fila(m,6400,B-20,8); Meta(m,7300); } },
 /* 3-2 ─ canales del Nilo */
 canales:{ t:'Los canales del Nilo',v:'Éx 7:19',fondo:'egipto',cielo:'plagas',suelo:'barro',ancho:7800,pj:'moises_viejo',arma:'vara',vara:1,mus:'peligro',pie:'#5b2f1f',techo:-700,
- crea(m){ const R='#8d1a18'; m.S(-200,700);m.S(1500,1900);m.S(2700,3150,B-40,'palacio');m.S(3150,3500,B-160,'palacio');m.S(4300,4750);m.S(5650,6050,B-60,'palacio');m.S(6750,8000); [[700,1500],[1900,2700],[3500,4300],[4750,5650],[6050,6750]].forEach(([a,b])=>m.agua(a,b,B+40,R));
+ crea(m){ const R='#8d1a18'; m.S(-200,700);m.S(1500,1900);m.S(2700,3150,B-40,'palacio');m.S(3150,3500,B-160,'palacio');m.S(4300,4750);m.S(5650,6050,B-60,'palacio');m.S(6750,7700); [[700,1500],[1900,2700],[3500,4300],[4750,5650],[6050,6750]].forEach(([a,b])=>m.agua(a,b,B+40,R));
   const tr=(x,dx,v,f=0)=>Ida(m,x,B+4,150,dx,0,v,f,{im:'tronco',e:1.05,ay:.1}); escena(m,[['palmera',200],['casa',450],['papiro',660],['papiro',1530],['palmera',1720],['columna',2800,B-40],['columna',3060,B-40],['estatua',3320,B-160],['casa2',4500],['papiro',4720],['columna',5720,B-60],['columna',5980,B-60],['palmera',6900],['obelisco',7100]]); m.pista=[[560,'Los cocodrilos también sirven de escalón'],[1660,'Los que saltan avisan con burbujas']];
   Fila(m,260,B-20,5); tr(740,150,.9);tr(1130,180,.9,2);Arco(m,760,B-80,8,640,60); m.O(1010,B-145,110);Estrella(m,0,1065,B-160);
   Fogata(m,1580); Rival(m,'guardia',1780,1640,1880,{hp:2,vel:70}); m.O(1950,B-10,130,{im:'puente',ay:0});CocoSalta(m,2150);m.O(2220,B-30,130,{im:'puente',ay:0});CocoSalta(m,2420,B+30,1.4);m.O(2480,B-20,150,{im:'puente',ay:0}); Arco(m,2080,B-120,4,140,50);Arco(m,2350,B-130,4,140,50);
@@ -33,7 +33,7 @@ canales:{ t:'Los canales del Nilo',v:'Éx 7:19',fondo:'egipto',cielo:'plagas',su
   [3620,3860,4100].forEach((x,i)=>Bicho(m,'cocodrilo',x,0,0,{y:B+34,f:i%2})); Arco(m,3540,B-150,9,680,50); m.O(3560,B-120,70);m.O(4180,B-60,90); m.O(3750,B-240,130);Estrella(m,1,3815,B-255);
   Fogata(m,4400); Rival(m,'guardia',4600,4450,4730,{hp:2}); tr(4800,120,1.1);CocoSalta(m,5130,B+30,.6,3.6);Cae(m,5180,B-60,130);tr(5380,110,1,1);Fila(m,5200,B-110,4);
   Fogata(m,5720,B-60); Vasijas(m,5860,B-210,'c'); Gemita(m,6000); m.O(6100,B-90,120);Cae(m,6290,B-150);m.O(6480,B-90,120);CocoSalta(m,6255,B+30,2);CocoSalta(m,6445,B+30,.8);Estrella(m,2,6350,B-300); Arco(m,6120,B-180,6,440,60);
-  Fogata(m,6820); Encuentro(m,6880,7480,[['guardia','mago'],['mago','capataz','guardia']],{en:7010,t:'¡No pasarán!'});Fila(m,6960,B-20,7); Meta(m,7600); } },
+  Fogata(m,6820); Encuentro(m,6880,7480,[['guardia','mago'],['mago','capataz','guardia']],{en:7010,t:'¡No pasarán!'});Fila(m,6960,B-20,7); } },
 /* 4-2 ─ de noche, detrás de la columna de fuego */
 etam:{ t:'La columna de fuego',v:'Éx 13:21',fondo:'desierto',cielo:'horeb',suelo:'roca',ancho:8000,pj:'moises_viejo',arma:'vara',vara:1,mus:'noche',pie:'#1a1428',techo:-700,
  crea(m){ m.S(-200,900);m.S(1060,1700);m.S(1700,2000,B-110);m.S(2180,2500,B-60);m.S(3050,3700);m.S(3900,4150,B-90);m.S(4320,4550,B-180);m.S(4720,5400);m.S(6080,6700);m.S(6880,8200); m.oscuro=m.oscuroM=.55; m.luzJ=260; m.temaL='etam'; m.tin=0;
