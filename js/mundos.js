@@ -3,9 +3,9 @@
 const _h=(b,F,id,t,v,o={})=>({...NIVELES[b],F,id,t,v,tipo:'h',...o}), _c=(k,o={})=>({...CURSOS[k],id:k,tipo:'c',...o}), _j=(k)=>({...JEFES[k],id:'j_'+k,tipo:'j'});
 const LUGARES=[[180,265],[985,560],[262,150],[405,395],[560,560],[712,470],[1030,235]]; // en el mapa de 1280 x 720
 const MUNDOS=[
-{ t:'Egipto',fondo:'egipto',cielo:'egipto',suelo:'barro',pie:'#6b3d22',pj:'moises_joven',deco:['columna','palmera','obelisco','casa','ladrillos'],l:[
- _h(1,0,'cargas','Las cargas de sus hermanos','Éx 2:11',{cara:'ladrillos',g:[0],mon(m){Fila(m,1330,B-20,3);Fila(m,2030,B-190,3);Fila(m,2280,B-300,1);Fila(m,2500,B-190,3);Fila(m,3140,B-90,2);Fila(m,3500,B-20,5);}}),
- _c('piton'), _h(1,1,'huida','¡Huye al desierto!','Éx 2:15',{x0:4120,mus:'peligro',g:[1],cara:'guardia'}), _j('capitan') ]},
+{ t:'Egipto',nuevo:1,fondo:'egipto',cielo:'egipto',suelo:'barro',pie:'#6b3d22',pj:'moises_joven',deco:['columna','palmera','obelisco','casa','ladrillos'],l:[
+ _h(1,0,'cargas','Las cargas de sus hermanos','Éx 2:11',{nuevo:1,cara:'ladrillos',g:[0],mon(m){Fila(m,1330,B-20,3);Fila(m,2030,B-190,3);Fila(m,2280,B-300,1);Fila(m,2500,B-190,3);Fila(m,3140,B-90,2);Fila(m,3500,B-20,5);}}),
+ _c('piton',{nuevo:1}), _h(1,1,'huida','¡Huye al desierto!','Éx 2:15',{nuevo:1,x0:4120,mus:'peligro',g:[1],cara:'guardia'}), {..._j('capitan'),nuevo:1} ]},
 { t:'Madián',fondo:'madian',cielo:'madian',suelo:'arena',pie:'#5b2f33',pj:'moises',deco:['acacia','tienda2','cactusino','palmera','roca1'],l:[
  _c('dunas'), _h(2,0,'pozo','El pozo de Madián','Éx 2:17',{cara:'pozo',mon(m){Fila(m,580,B-170,3);Fila(m,960,B-20,3);}}), _j('alacran'),
  _h(2,1,'zarza','La zarza que no se consumía','Éx 3:2',{x0:2140,pj:'moises',arma:'cayado',g:[2,3],cara:'zarza',mon(m){Fila(m,2430,B-110,4);Fila(m,3165,B-225,3);Fila(m,4650,B-20,5);Fila(m,5040,B-110,4);Fila(m,5780,B-290,4);}}) ]},
@@ -28,7 +28,7 @@ const MUNDOS=[
  _h(7,1,'nebo','La tierra que verás de lejos','Dt 34:4',{x0:2200,cara:'moises_viejo',mon(m){Fila(m,2940,B-130,4);Fila(m,3240,B-250,4);Fila(m,3660,B-350,4);Fila(m,4080,B-470,4);Fila(m,4340,B-590,4);}}),
  _h(7,2,'jordan','Doce piedras en el Jordán','Jos 3:17',{x0:5860,pj:'josue',arma:'lanza',vara:0,cielo:'canaan',cara:'josue',mus:'final',mon(m){Fila(m,6350,B-20,7);Fila(m,7640,B+40,5);}}) ]}
 ];
-const ETAPAS=[{...NIVELES[0],tipo:'h',w:-1,n:0}]; MUNDOS.forEach((M,w)=>{M.ini=ETAPAS.length;M.l.forEach((e,k)=>{e.w=w;e.n=k+1;e.i=ETAPAS.length;ETAPAS.push(e);});});
+const ETAPAS=[{...NIVELES.NOCHE,w:-1,n:0}]; MUNDOS.forEach((M,w)=>{M.ini=ETAPAS.length;M.l.forEach((e,k)=>{e.w=w;e.n=k+1;e.i=ETAPAS.length;ETAPAS.push(e);});});
 // pasa el avance de la primera versión (por capítulos) a los mundos
 for(const k of ['est','ok','gemas','vasijas','hechos'])S[k]=k==='est'?{...(S.est||{})}:[...(S[k]||[])];
 if(S.av===undefined){ S.av=S.hechos.includes(7)?ETAPAS.length-1:S.cap?MUNDOS[Math.min(7,S.cap)-1].ini:0; S.hechos.forEach(c=>c&&MUNDOS[c-1].l.forEach(e=>{if(e.tipo==='h'&&!S.ok.includes(e.id))S.ok.push(e.id);})); }
@@ -36,7 +36,7 @@ if(S.av===undefined){ S.av=S.hechos.includes(7)?ETAPAS.length-1:S.cap?MUNDOS[Mat
 const ZM=.72; // el mapa se ve de más lejos que los niveles
 class MapaMundo{
   constructor(w,de){ const M=MUNDOS[w],W=V.w/ZM,n=M.l.length,H=[0,-64,-20,-96,-40],dx=W/(n+.35); this.w=w; this.M=M; this.ents=[]; this.guiones=[]; this.t=0; this.nx=M.l.map((_,i)=>dx*(i+.68)); this.ny=M.l.map((_,i)=>B-172+H[i%5]);
-    const nx=this.nx,ny=this.ny; this.m=new Mundo({ancho:W,fondo:M.fondo,cielo:M.cielo,suelo:M.suelo,pie:M.pie,pj:M.pj,arma:M.pj==='moises_viejo'?'vara':null,techo:-3000,x0:nx[0],y0:ny[0],crea(m){ for(let i=0;i<n;i++)m.S(i?(nx[i-1]+nx[i])/2:-300,i<n-1?(nx[i]+nx[i+1])/2:W+300,ny[i]); M.deco.forEach((d,i)=>{ if(i<n)m.A(d,nx[i]+(i%2?-1:1)*dx*.33,ny[i],{e:d==='trono'?.9:1}); }); if(w===3)m.oscuro=m.oscuroM=0; }});
+    const nx=this.nx,ny=this.ny; this.m=new Mundo({nuevo:M.nuevo,sinPrimer:1,ancho:W,fondo:M.fondo,cielo:M.cielo,suelo:M.suelo,pie:M.pie,pj:M.pj,arma:M.pj==='moises_viejo'?'vara':null,techo:-3000,x0:nx[0],y0:ny[0],crea(m){ for(let i=0;i<n;i++)m.S(i?(nx[i-1]+nx[i])/2:-300,i<n-1?(nx[i]+nx[i+1])/2:W+300,ny[i]); M.deco.forEach((d,i)=>{ if(i<n)m.A(d,nx[i]+(i%2?-1:1)*dx*.33,ny[i],{e:d==='trono'?.9:1}); }); if(w===3)m.oscuro=m.oscuroM=0; }});
     this.j=this.m.j; this.j.sue={}; const c=this.m.cam; c.x=W/2; c.y=B+120-720/ZM/2; this.pos=lim(de??0,0,n-1); this.sel=this.pos; this.cola=[]; this.u=0; this.pone(); }
   pone(){ this.j.x=this.nx[this.pos];this.j.y=this.ny[this.pos];this.j.vx=0;this.j.sue={}; }
   ve(i){ const n=this.nx.length; i=lim(i,0,n-1); if(this.M.l[i].i>S.av)return; this.sel=i; this.cola=[]; const p=this.des??this.pos; for(let k=p;k!==i;k+=sg(i-k))this.cola.push(k+sg(i-k)); J.carta(); }

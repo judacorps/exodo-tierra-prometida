@@ -8,12 +8,12 @@ piton:{ t:'Las ciudades de los bastimentos',v:'Éx 1:11',fondo:'egipto',suelo:'b
   escena(m,[['casa',160],['ladrillos',420],['palmera',640],['estandarte',1150],['ladrillos',1480,B,{e:1.1}],['obelisco',1930,B-110],['casa2',2520],['ladrillos',2900],['estatua',3860],['casa',4240],['ladrillos',4640,B-130],['columna',5800],['columna',6020],['estatua',6400],['palmera',6700]]);
   m.pista=[[360,'Salta encima de los capataces'],[780,'Rompe las vasijas con la cabeza']]; Fila(m,300,B-20,5); Vasijas(m,760,B-150,'m');Vasijas(m,818,B-150,'c'); Arco(m,890,B-70); Rival(m,'capataz',560,480,860,{hp:1,vel:70,ale:220,mano:'latigo'});
   Rival(m,'capataz',1360,1200,1640,{hp:1,vel:80,ale:240,mano:'latigo'}); m.O(1240,B-150,150);Fila(m,1265,B-170,3);m.O(1450,B-285,140);Estrella(m,0,1520,B-300); Cobra(m,2060,B-110,-1,2.8);
-  Ida(m,2110,B-120,130,60,-120,1.2); Fogata(m,2380); Vasijas(m,2640,B-150);Vasijas(m,2698,B-150,'n');Vasijas(m,2756,B-150); Rival(m,'guardia',2800,2560,3050,{hp:2,vel:80,ale:260});
+  Ida(m,2110,B-120,130,60,-120,1.2); Fogata(m,2380); Vasijas(m,2640,B-150);Vasijas(m,2698,B-150,'n');Vasijas(m,2756,B-150); if(m.n.nuevo)Encuentro(m,2330,3080,[['capataz','guardia'],['guardia','capataz','guardia']],{en:2480}); else Rival(m,'guardia',2800,2560,3050,{hp:2,vel:80,ale:260});
   // tablones que caen
   Cae(m,3130,B-30);Cae(m,3300,B-80);Cae(m,3480,B-40);Arco(m,3140,B-120,8,440,70);m.O(3340,B-230,110);Estrella(m,1,3395,B-245);
   Fogata(m,3780); Espinas(m,3990,B,96); Rival(m,'capataz',4300,4150,4480,{hp:1,vel:90,ale:260,mano:'latigo'}); Cobra(m,4780,B-130,-1,2.4,1); Fila(m,4850,B-275,3);
   Ida(m,5080,B-240,130,230,0,1.1);Ida(m,5420,B-160,130,120,90,1.3,1);Fila(m,5200,B-330,4);
-  Fogata(m,5780); m.BL(6000,B-110,110,110);m.BL(6110,B-220,110,220);m.BL(6220,B-330,110,330); m.O(6420,B-420,120);Estrella(m,2,6480,B-435); Fila(m,6400,B-20,5); Rival(m,'guardia',6560,6400,6800,{hp:2,vel:90,ale:280}); Meta(m,7000); } },
+  Fogata(m,5780); m.BL(6000,B-110,110,110);m.BL(6110,B-220,110,220);m.BL(6220,B-330,110,330); m.O(6420,B-420,120);Estrella(m,2,6480,B-435); Fila(m,6400,B-20,5); if(m.n.nuevo)Encuentro(m,6345,6930,[['guardia','guardia'],['capataz','guardia','capataz']],{en:6460,t:'¡No pasarán!'}); else Rival(m,'guardia',6560,6400,6800,{hp:2,vel:90,ale:280}); Meta(m,7000); } },
 /* 2-1 ─ dunas y arena movediza */
 dunas:{ t:'Peregrino en tierra ajena',v:'Éx 2:22',fondo:'madian',cielo:'desierto',suelo:'arena',ancho:7600,pj:'moises_joven',mus:'calma',pie:'#7d4d2a',techo:-700,
  crea(m){ m.S(-200,1100);m.S(1480,2050);m.S(2050,2400,B-100);m.S(2850,3500,B-40);m.S(3950,4700);m.S(4700,5000,B-140);m.S(5000,5300,B-270,'roca');m.S(6100,7800); Movediza(m,1100,1480,B+6);Movediza(m,3500,3950,B+6); [1100,3500].forEach((x,i)=>{const s=m.S(x,x+(i?450:380),B+135);s.oculto=1;s.no=1;});
