@@ -45,11 +45,11 @@ class Mundo{
     if(!this.n.sinLejos){ ca('lejos',.16,170); this.n.entre&&this.n.entre(this); ca('medio',.38,268); } this.n.atras&&this.n.atras(this,ox,oy); }
     if(this.tinte){cx.fillStyle=this.tinte;cx.fillRect(0,0,V.w,V.h);}
     cx.save(); cx.translate(ox,oy); const vis=(x,w)=>x+w>x0&&x-w<x1;
-    for(const a of this.adornos)if(a.z<=0&&vis(a.x,260))a.d?a.d(a,this):this.n.nuevo?adornoN(this,a):pon(a.im,a.x,a.y+4,a);
+    const zt=a=>this.n.nuevo&&a.im==='papiro'?0:a.z; for(const a of this.adornos)if(zt(a)<=0&&vis(a.x,260))a.d?a.d(a,this):this.n.nuevo?adornoN(this,a):pon(a.im,a.x,a.y+4,a);
     for(const s of this.solidos)if((!s.no||s.mu!==undefined)&&!s.oculto&&s.x+s.w>x0&&s.x<x1)this.dSol(s,x0,x1);
     for(const e of this.ents)if(!e.fuera&&!e.sobre&&vis(e.x,e.vis||260))e.dib&&e.dib(e.t,this);
     this.j.dib(); for(const e of this.ents)if(!e.fuera&&e.sobre&&vis(e.x,e.vis||260))e.dib(e.t,this);
-    for(const a of this.adornos)if(a.z>0&&vis(a.x,260))a.d?a.d(a,this):pon(a.im,a.x,a.y+4,a);
+    for(const a of this.adornos)if(zt(a)>0&&vis(a.x,260))a.d?a.d(a,this):pon(a.im,a.x,a.y+4,a);
     for(const a of this.aguas)if(a.x2>x0&&a.x<x1)this.dAgua(a,x0,x1);
     for(const p of this.parts){cx.globalAlpha=1-p.t/p.d;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();} cx.globalAlpha=1; for(const f of this.efs){const u=f.t*FX[f.n].f/FX[f.n].n,z=f.n==='senal';fx(f.n,f.x,f.y,f.t,{...f,k:z?undefined:u*FX[f.n].n,e:(f.e||1)*(z?.5+u*.9:1),a:z?1-u*u:f.a});}
     const q=this.cercano(); if(q&&!this.blq&&!J.dlg)this.dAviso(q); cx.restore(); this.n.frente&&this.n.frente(this,ox,oy); if(this.clima)this.dClima(); if(this.oscuro>.02)this.dNoche(ox,oy);
