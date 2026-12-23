@@ -36,7 +36,7 @@ class Mundo{
     this.j.paso(dt); this.rafaga=0; for(const e of this.ents)if(!e.fuera){ e.t+=dt; e.paso&&e.paso(dt,this); } if(this.t%1<dt)this.ents=this.ents.filter(e=>!e.fuera);
     this.pasoEfe(dt);
     this.sac=Math.max(0,this.sac-dt*1.6); this.flash=Math.max(0,this.flash-dt*(this.flashV||1)); this.oscuro+=(this.oscuroM-this.oscuro)*Math.min(1,dt*1.6); if(this.nCielo){this.nT+=dt/1.6;if(this.nT>=1){this.cielo=this.nCielo;this.nCielo=null;}}
-    const c=this.cam,j=this.j,tx=c.fx??(j.x+(j.f?-1:1)*70+j.vx*.22),ty=c.fy??(Math.min(j.y,j.y)-210); c.x+=(tx-c.x)*Math.min(1,dt*(c.fx===null?4.2:2.2)); c.y+=(ty-c.y)*Math.min(1,dt*(j.sue?4.4:j.vy>300?6:1.8)); const mx=V.w/2; c.x=lim(c.x,mx,Math.max(mx,this.w-mx)); c.y=lim(c.y,this.techo+V.h/2,B+120-V.h/2); if(this.lim){const [a,b]=this.lim;c.x=b-a<V.w?c.x+((a+b)/2-c.x)*Math.min(1,dt*6):lim(c.x,a+mx,b-mx);} this.n.paso&&this.n.paso(this,dt); }
+    const c=this.cam,j=this.j,tx=c.fx??(j.x+(j.f?-1:1)*70+j.vx*.22),ty=(c.fy??(Math.min(j.y,j.y)-210))+(this.dyd=(this.dyd||0)+(0-(this.dyd||0))*Math.min(1,dt*5)); c.x+=(tx-c.x)*Math.min(1,dt*(c.fx===null?4.2:2.2)); c.y+=(ty-c.y)*Math.min(1,dt*(j.sue?4.4:j.vy>300?6:1.8)); const mx=V.w/2; c.x=lim(c.x,mx,Math.max(mx,this.w-mx)); c.y=lim(c.y,this.techo+V.h/2,B+120+(this.dyd||0)-V.h/2); if(this.lim){const [a,b]=this.lim;c.x=b-a<V.w?c.x+((a+b)/2-c.x)*Math.min(1,dt*6):lim(c.x,a+mx,b-mx);} this.n.paso&&this.n.paso(this,dt); }
   // enemigo o señal cerca de Moisés para usar
   cercano(){ let b=null,d=1e9; const j=this.j; for(const e of this.ents)if(!e.fuera&&e.usa&&(!e.si||e.si())){ const q=Math.abs(e.x-j.x); if(q<(e.ru||78)&&Math.abs(e.y-j.y)<(e.rv||110)&&q<d){d=q;b=e;} } return b; }
   /* dibujo */
