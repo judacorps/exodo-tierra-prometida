@@ -21,6 +21,7 @@ class Mundo{
   hecho(id){ return !!this.mis.find(a=>a.id===id&&a.ok); }
   // efectos
   ef(n,x,y,o={}){ this.efs.push({n,x,y,t:0,...o}); }
+  pasoEfe(dt){ for(const p of this.parts){p.t+=dt;p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;} this.parts=this.parts.filter(p=>p.t<p.d); for(const f of this.efs)f.t+=dt; this.efs=this.efs.filter(f=>f.t*FX[f.n].f<FX[f.n].n); }
   polvo(x,y,e=.6){ this.ef('polvo',x,y+8,{e,modo:0,a:.85}); }
   chispa(x,y,n,c,v=160,g=300){ for(let i=0;i<n;i++){const a=az(PI*2);this.parts.push({x,y,vx:cos(a)*az(v),vy:sen(a)*az(v)-60,t:0,d:az(.4,1),c,r:az(1.6,4.4),g});} }
   piso(x,y=-9999,una=1){ let b=1e9; for(const s of this.solidos)if(!s.no&&(una||!s.una)&&x>=s.x&&x<=s.x+s.w&&s.y>=y-6&&s.y<b)b=s.y; return b; }
@@ -33,7 +34,7 @@ class Mundo{
   paso(dt){ if(this.alto>0){ this.alto-=dt; if(P1.pega)this.j.bufG=.2; if(P1.salto)this.j.buf=.13; const g=this.gua||(this.gua={}); for(const k of ['cambia','esq','alza','usa'])if(P1[k])g[k]=1; return; } if(this.gua){ Object.assign(P1,this.gua); this.gua=null; } if(this.lento>0){this.lento-=dt;dt*=.32;} this.pasoN&&this.pasoN(dt); this.t+=dt; for(const s of this.solidos){ s.dx=s.dy=0; if(s.mov){ const x=s.x,y=s.y; s.mov(s,this.t,dt); s.dx=s.x-x; s.dy=s.y-y; } }
     for(const g of this.guiones){ if(g.f)continue; let r=g.e; if(typeof r==='number'){g.e-=dt;if(g.e>0)continue;} else if(typeof r==='function'&&!r())continue; const k=g.g.next(); if(k.done)g.f=1; else { g.e=k.value===undefined?0:k.value; if(typeof g.e==='function'){ const v=g.e(); if(typeof v==='function')g.e=v; } } }
     this.j.paso(dt); this.rafaga=0; for(const e of this.ents)if(!e.fuera){ e.t+=dt; e.paso&&e.paso(dt,this); } if(this.t%1<dt)this.ents=this.ents.filter(e=>!e.fuera);
-    for(const p of this.parts){p.t+=dt;p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;} this.parts=this.parts.filter(p=>p.t<p.d); for(const f of this.efs)f.t+=dt; this.efs=this.efs.filter(f=>f.t*FX[f.n].f<FX[f.n].n);
+    this.pasoEfe(dt);
     this.sac=Math.max(0,this.sac-dt*1.6); this.flash=Math.max(0,this.flash-dt*(this.flashV||1)); this.oscuro+=(this.oscuroM-this.oscuro)*Math.min(1,dt*1.6); if(this.nCielo){this.nT+=dt/1.6;if(this.nT>=1){this.cielo=this.nCielo;this.nCielo=null;}}
     const c=this.cam,j=this.j,tx=c.fx??(j.x+(j.f?-1:1)*70+j.vx*.22),ty=c.fy??(Math.min(j.y,j.y)-210); c.x+=(tx-c.x)*Math.min(1,dt*(c.fx===null?4.2:2.2)); c.y+=(ty-c.y)*Math.min(1,dt*(j.sue?4.4:j.vy>300?6:1.8)); const mx=V.w/2; c.x=lim(c.x,mx,Math.max(mx,this.w-mx)); c.y=lim(c.y,this.techo+V.h/2,B+120-V.h/2); if(this.lim){const [a,b]=this.lim;c.x=b-a<V.w?c.x+((a+b)/2-c.x)*Math.min(1,dt*6):lim(c.x,a+mx,b-mx);} this.n.paso&&this.n.paso(this,dt); }
   // enemigo o señal cerca de Moisés para usar
