@@ -4,7 +4,7 @@
 Object.assign(NOMBRES,{madre:'Su madre',hija:'La hija de Faraón',jetro:'Jetro',caleb:'Caleb',espias10:'Los otros diez',pueblo:'El pueblo',capataces:'Capataces de Israel'});
 const COPIA={n_madre:'n_hebrea',n_jetro:'n_anciano',n_caleb:'n_espia',n_espias10:'n_hebreo',n_pueblo:'n_hebreo',n_capataces:'n_hebreo',g_maria:'n_miriam',g_hebreo:'n_hebreo'};
 { const P=window.POSES||{},C=window.CARAS||{}; for(const k in COPIA)if(P[COPIA[k]]){ P[k]=P[COPIA[k]]; C[k]=C[COPIA[k]]; } for(const k of ['g_maria','g_hebreo'])if(P[k]){ const o=P[k],q=n=>o.p[n]; P[k]={e:o.e,p:[0,1,2,1,1,1,1,2,2,3,3,2].map(q)}; P[k+'_c']={e:o.e,p:[1,1,1,0,1,1,1,0].map(q)}; } }
-function copias(){ for(const k in COPIA)if(IMG[COPIA[k]]){ IMG[k]=IMG[COPIA[k]]; if(k[0]==='g')IMG[k+'_c']=IMG[k]; } for(const k of ['madre','jetro','caleb'])IMG[k]=IMG.hebrea; }
+function copias(){ for(const k in COPIA)if(IMG[COPIA[k]]&&!((window.POSES||{})[k]&&POSES[k]!==POSES[COPIA[k]]&&IMG[k])){ IMG[k]=IMG[COPIA[k]]; if(k[0]==='g')IMG[k+'_c']=IMG[k]; } for(const k of ['madre','jetro','caleb'])IMG[k]=IMG.hebrea; }
 const _prR=Heroe.prototype.prepara; Heroe.prototype.prepara=function(){ _prR.call(this); const q={miriam:'g_maria',hebreo:'g_hebreo'}[this.pj]; if(q){ copias(); this.im=q; this.m.sinLucha=1; } };
 // dibujos sencillos hechos aquí mismo
 function pinta(n,w,h,f){ if(IMG[n])return; const c=document.createElement('canvas'); c.width=w*2;c.height=h*2; const g=c.getContext('2d'); g.scale(2,2); g.lineJoin='round';g.lineCap='round'; f(g); IMG[n]=c; }
