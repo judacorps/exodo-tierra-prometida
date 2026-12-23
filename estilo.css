@@ -5,7 +5,7 @@
 :root{--u:1px;--noche:#1a1220;--papel:#f3e3c0;--tinta:#2b1710;--oro:#e3ab3d;--rojo:#a5321f;--lapis:#1f4f7a}
 *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:var(--noche);color:#fff3d6;font:500 calc(20*var(--u))/1.35 'Alegreya Sans',sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 body{display:grid;place-items:center}canvas#c{display:block}button{font:inherit}
-#video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#050817;display:none;z-index:6}#video.ver{display:block}
+
 #hud{position:fixed;inset:0;pointer-events:none;display:none;padding:calc(18*var(--u)) max(calc(22*var(--u)),env(safe-area-inset-right)) 0 max(calc(22*var(--u)),env(safe-area-inset-left));justify-content:space-between;align-items:flex-start}#hud.ver{display:flex}
 #vida{display:flex;gap:calc(4*var(--u))}#vida img{width:calc(34*var(--u))}.gem{display:flex;align-items:center;gap:calc(6*var(--u));margin-top:calc(6*var(--u));font-weight:800;text-shadow:0 2px 0 #0008}.gem i,.pect i{background:url(arte/gemas.webp) 9.09% 0/1200% 100%}.gem img{width:calc(26*var(--u));margin-left:calc(10*var(--u))}#est{display:flex;gap:calc(3*var(--u));margin-left:calc(8*var(--u))}#est img{margin:0}#est .no,.est3 .no{filter:grayscale(1) brightness(.45);opacity:.6}.est3{display:flex;gap:calc(10*var(--u))}.est3 img{width:calc(64*var(--u))}
 .gem i{width:calc(28*var(--u));height:calc(28*var(--u))}
